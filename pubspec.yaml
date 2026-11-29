@@ -108,6 +108,9 @@ dependencies:
 
   internet_connection_checker_plus: 2.3.0 #version 2.8.0 not working with flutter 3.22.0
 
+  #file
+  open_filex: 4.7.0
+
   # location
   geolocator: 13.0.1
   geocoding: 3.0.0
