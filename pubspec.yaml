@@ -50,7 +50,7 @@ dependencies:
   shared_preferences: #^2.0.15
   flutter_spinkit: #^5.1.0
   need_resume:
-  internet_connection_checker:
+  internet_connection_checker: 3.0.1
   country_code_picker: 3.3.0
   #timezone_to_country: 2.2.1 or more higher not working with flutter 3.22.0
   timezone_to_country: 2.2.0
