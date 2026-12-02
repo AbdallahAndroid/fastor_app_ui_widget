@@ -1,6 +1,6 @@
-import 'package:fastor_app_ui_widget/core/resource/FontProject.dart';
+import 'package:fastor_app_ui_widget/core/resource/font_project.dart';
 import 'package:fastor_app_ui_widget/core/utils/figma/core/tablet_phone_size.dart';
-import 'package:fastor_app_ui_widget/customWidget/text/TextApp.dart';
+import 'package:fastor_app_ui_widget/custom_widget/text/text_app.dart';
 import 'package:flutter/material.dart';
 
 class AdminTextHeader extends StatelessWidget {

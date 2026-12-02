@@ -1,7 +1,7 @@
 
 
-import 'package:fastor_app_ui_widget/core/cache/SaveApp.dart';
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
+import 'package:fastor_app_ui_widget/core/cache/save_app.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 
 class SharedPreferenceTableDatabaseHelper {
 

@@ -1,6 +1,6 @@
-import 'package:fastor_app_ui_widget/core/navigate/RouterAdmin.dart';
-import 'package:fastor_app_ui_widget/core/utils/device/DeviceTools.dart';
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
+import 'package:fastor_app_ui_widget/core/navigate/router_admin.dart';
+import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

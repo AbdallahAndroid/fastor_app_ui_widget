@@ -1,7 +1,7 @@
 import 'package:fastor_app_ui_widget/core/face_id/core/face_typedef.dart';
 import 'package:fastor_app_ui_widget/core/face_id/presentation/popup_faceid.dart';
-import 'package:fastor_app_ui_widget/core/lang/LangApp.dart';
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
+import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/error_codes.dart';

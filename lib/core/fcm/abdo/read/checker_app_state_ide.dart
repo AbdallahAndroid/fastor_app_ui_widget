@@ -1,5 +1,5 @@
-import 'package:fastor_app_ui_widget/core/fcm/abdo/FCMRegister.dart';
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
+import 'package:fastor_app_ui_widget/core/fcm/abdo/fcm_register.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 
 /**
  how to use

@@ -1,9 +1,9 @@
 import 'dart:math' show asin, cos, pi, sin, sqrt;
 
-import 'package:fastor_app_ui_widget/core/lang/LangApp.dart';
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
-import 'package:fastor_app_ui_widget/customWidget/button/ButtonApp.dart';
-import 'package:fastor_app_ui_widget/customWidget/text/TextApp.dart';
+import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
+import 'package:fastor_app_ui_widget/custom_widget/button/button_app.dart';
+import 'package:fastor_app_ui_widget/custom_widget/text/text_app.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 

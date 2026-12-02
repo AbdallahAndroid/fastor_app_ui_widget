@@ -1,6 +1,6 @@
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/data/enum_navigation_screen_shape.dart';
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/data/enum_menu_tab.dart';
-import 'package:fastor_app_ui_widget/core/lang/LangApp.dart';
+import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/data/menu_tab_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

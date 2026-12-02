@@ -1,8 +1,8 @@
 
 import 'dart:math';
 
-import 'package:fastor_app_ui_widget/core/utils/figma/Figma.dart';
-import 'package:fastor_app_ui_widget/core/utils/figma/ProjectFigmaScreenInitializer.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/project_figma_screen_initializer.dart';
 
 extension FigmaScaleText on num {
 

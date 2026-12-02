@@ -1,5 +1,5 @@
 
-import 'package:fastor_app_ui_widget/core/utils/boarder/BoarderHelper.dart';
+import 'package:fastor_app_ui_widget/core/utils/boarder/boarder_helper.dart';
 import 'package:flutter/material.dart';
 
 class ShadowBlurFigmaWidget extends StatelessWidget {

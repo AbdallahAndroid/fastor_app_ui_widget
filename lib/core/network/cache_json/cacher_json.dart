@@ -1,6 +1,6 @@
 
-import 'package:fastor_app_ui_widget/core/cache/SaveApp.dart';
-import 'package:fastor_app_ui_widget/core/network/QueryRequestHelper.dart';
+import 'package:fastor_app_ui_widget/core/cache/save_app.dart';
+import 'package:fastor_app_ui_widget/core/network/query_request_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CacherJson {

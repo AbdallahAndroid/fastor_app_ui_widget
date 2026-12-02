@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 
 class ConverterBase64PayloadHelper {
 

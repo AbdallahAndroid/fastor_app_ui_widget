@@ -1,6 +1,6 @@
 
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
-import 'package:fastor_app_ui_widget/core/utils/values/ToolsValidation.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
+import 'package:fastor_app_ui_widget/core/utils/values/tools_validation.dart';
 import 'package:flutter/material.dart';
 import 'package:uni_links3/uni_links.dart';
 

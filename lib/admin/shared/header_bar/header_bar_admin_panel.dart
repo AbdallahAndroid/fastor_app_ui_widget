@@ -1,8 +1,8 @@
 import 'package:fastor_app_ui_widget/admin/shared/text/admin_text_header.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_dimension.dart';
-import 'package:fastor_app_ui_widget/core/utils/KeyboardTools.dart';
-import 'package:fastor_app_ui_widget/core/utils/figma/Figma.dart';
-import 'package:fastor_app_ui_widget/customWidget/textfield/search/search_textfield.dart';
+import 'package:fastor_app_ui_widget/core/utils/keyboard_tools.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
+import 'package:fastor_app_ui_widget/custom_widget/textfield/search/search_textfield.dart';
 import 'package:flutter/material.dart';
 
 class HeaderBarAdminPanel extends StatelessWidget {

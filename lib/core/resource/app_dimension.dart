@@ -1,6 +1,6 @@
-import 'package:fastor_app_ui_widget/core/utils/boarder/BorderRadiusTools.dart';
-import 'package:fastor_app_ui_widget/core/utils/device/DeviceTools.dart';
-import 'package:fastor_app_ui_widget/core/utils/figma/Figma.dart';
+import 'package:fastor_app_ui_widget/core/utils/boarder/border_radius_tools.dart';
+import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
 import 'package:fastor_app_ui_widget/core/utils/figma/core/tablet_phone_size.dart';
 import 'package:flutter/material.dart';
 
