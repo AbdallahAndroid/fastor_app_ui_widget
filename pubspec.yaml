@@ -54,7 +54,8 @@ dependencies:
   country_code_picker: 3.3.0
   #timezone_to_country: 2.2.1 or more higher not working with flutter 3.22.0
 #  timezone_to_country: 2.2.0
-  timezone_to_country: 3.0.0
+#  timezone_to_country: 3.0.0
+  timezone_to_country: 3.1.0
   country_dial_code:
   http:
   dio: 5.7.0
