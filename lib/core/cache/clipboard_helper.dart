@@ -1,5 +1,4 @@
 
-import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -25,20 +24,19 @@ class ClipboardText extends StatelessWidget {
 
 //------------------------------------------------------------------------ background
 
+/// Was package:clipboard (FlutterClipboard). That package is unmaintained and pins
+/// compileSdkVersion 33 in its own Android module, which AGP 9 rejects with a hard
+/// CheckAarMetadata failure. Flutter's own Clipboard (package:flutter/services.dart)
+/// does the same job with no extra dependency. Public API here is unchanged.
 class ClipboardHelper {
 
   static Future save(String valueToSave ) async {
-
-   // await Clipboard.setData(ClipboardData(text: valueToSave ));
-    await FlutterClipboard.copy( valueToSave);
+    await Clipboard.setData(ClipboardData(text: valueToSave ));
   }
 
   static Future<String> get() async{
-    String v = await FlutterClipboard.paste().then((value) {
-      //Log.i('ClipboardTools - get() - value: ' + value );
-      return value;
-    });
-    return v;
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    return data?.text ?? '';
   }
 
 }
