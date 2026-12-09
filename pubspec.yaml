@@ -91,7 +91,7 @@ dependencies:
   #qrcode
   qr_flutter: 4.1.0
 #  permission_handler: 11.3.1 
-  native_barcode_scanner: 1.0.11
+  native_barcode_scanner: 1.0.13
 
 
 
