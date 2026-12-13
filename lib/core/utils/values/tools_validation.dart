@@ -145,15 +145,23 @@ class ToolsValidation {
     }
   }
 
+  //
+  // static isEmail(String? s) {
+  //   if( s == null ) return false;
+  //   final RegExp emailRegExp = RegExp(
+  //     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+  //   );
+  //   return emailRegExp.hasMatch(s!);
+  // }
 
-  static isEmail(String? s) {
-    if( s == null ) return false;
+  static bool isEmail(String? s) {
+    if (s == null) return false;
+    final email = s.trim(); // iOS QuickType/AutoFill adds a trailing space
     final RegExp emailRegExp = RegExp(
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
     );
-    return emailRegExp.hasMatch(s!);
+    return emailRegExp.hasMatch(email);
   }
-
 
   /// check have "@" and "." and anyThingAfter last dot
   static isEmail2(String? s) {
