@@ -1,10 +1,10 @@
 import 'package:fastor_app_ui_widget/admin/shared/responsive_half_form_half_list_admin_panel/cubit/page_selection_cubit.dart';
-import 'package:fastor_app_ui_widget/core/navigate/RouterAdmin.dart';
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
+import 'package:fastor_app_ui_widget/core/navigate/router_admin.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/cubit/navigation_dashboard_cubit.dart';
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/cubit/navigation_dashboard_state.dart';
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/data/menu_tab_entity.dart';
-import 'package:fastor_app_ui_widget/customWidget/scaffold/ScaffoldApp.dart';
+import 'package:fastor_app_ui_widget/custom_widget/scaffold/scaffold_app.dart';
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/widget/drawer/drawable_menu_custom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

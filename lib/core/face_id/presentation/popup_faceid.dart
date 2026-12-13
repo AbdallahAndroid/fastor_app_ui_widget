@@ -1,11 +1,11 @@
-import 'package:fastor_app_ui_widget/core/lang/LangApp.dart';
-import 'package:fastor_app_ui_widget/core/resource/ColorProject.dart';
+import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
+import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_dimension.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_decoration.dart';
 import 'package:fastor_app_ui_widget/core/theme/app_text_styles.dart';
-import 'package:fastor_app_ui_widget/core/utils/figma/Figma.dart';
-import 'package:fastor_app_ui_widget/customWidget/button/ButtonApp.dart';
-import 'package:fastor_app_ui_widget/customWidget/text/TextApp.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
+import 'package:fastor_app_ui_widget/custom_widget/button/button_app.dart';
+import 'package:fastor_app_ui_widget/custom_widget/text/text_app.dart';
 import 'package:flutter/material.dart';
 
 class PopupFaceId {

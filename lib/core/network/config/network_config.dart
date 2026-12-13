@@ -1,8 +1,8 @@
 
 
-import 'package:fastor_app_ui_widget/core/cache/UserHelper.dart';
-import 'package:fastor_app_ui_widget/core/lang/LangApp.dart';
-import 'package:fastor_app_ui_widget/core/utils/values/ToolsValidation.dart';
+import 'package:fastor_app_ui_widget/core/cache/user_helper.dart';
+import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
+import 'package:fastor_app_ui_widget/core/utils/values/tools_validation.dart';
 
 class NetworkConfig{
 

@@ -1,12 +1,12 @@
 
 import 'dart:math';
 
-import 'package:fastor_app_ui_widget/core/utils/device/DeviceTools.dart';
-import 'package:fastor_app_ui_widget/core/utils/figma/Figma.dart';
-import 'package:fastor_app_ui_widget/core/utils/figma/ProjectFigmaScreenInitializer.dart';
+import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/project_figma_screen_initializer.dart';
 import 'package:fastor_app_ui_widget/core/utils/figma/core/portrait_phone_size.dart';
 import 'package:fastor_app_ui_widget/core/utils/figma/core/scale_text.dart';
-import 'package:fastor_app_ui_widget/core/utils/globa/GlobalApp.dart';
+import 'package:fastor_app_ui_widget/core/utils/globa/global_app.dart';
 
 extension TabletSizePhone on num  {
 

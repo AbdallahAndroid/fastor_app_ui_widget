@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:fastor_app_ui_widget/core/utils/globa/GlobalApp.dart';
-import 'package:fastor_app_ui_widget/core/utils/log/Log.dart';
-import 'package:fastor_app_ui_widget/customWidget/responsive_views/helper/ResponsiveApp.dart';
+import 'package:fastor_app_ui_widget/core/utils/globa/global_app.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
+import 'package:fastor_app_ui_widget/custom_widget/responsive_views/helper/responsive_app.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 Future initOrientationByChooseAppType({BuildContext? context, String? logFrom}) async{

@@ -1,9 +1,9 @@
-import 'package:fastor_app_ui_widget/core/lang/LangApp.dart';
-import 'package:fastor_app_ui_widget/core/navigate/RouterAdmin.dart';
-import 'package:fastor_app_ui_widget/core/resource/ColorProject.dart';
+import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
+import 'package:fastor_app_ui_widget/core/navigate/router_admin.dart';
+import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_dimension.dart';
-import 'package:fastor_app_ui_widget/core/utils/device/DeviceTools.dart';
-import 'package:fastor_app_ui_widget/customWidget/button/ButtonApp.dart';
+import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
+import 'package:fastor_app_ui_widget/custom_widget/button/button_app.dart';
 import 'package:flutter/material.dart';
 
 class ButtonsAdminBar extends StatelessWidget {

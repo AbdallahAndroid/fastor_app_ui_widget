@@ -1,9 +1,9 @@
-import 'package:fastor_app_ui_widget/core/network/parse/ApiParserApp.dart';
-import 'package:fastor_app_ui_widget/core/resource/ColorProject.dart';
+import 'package:fastor_app_ui_widget/core/network/parse/api_parser_app.dart';
+import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_decoration.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_dimension.dart';
-import 'package:fastor_app_ui_widget/core/utils/device/DeviceTools.dart';
-import 'package:fastor_app_ui_widget/customWidget/switch/SwitchApp.dart';
+import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
+import 'package:fastor_app_ui_widget/custom_widget/switch/switch_app.dart';
 import 'package:flutter/material.dart';
 
 typedef SwitchButtonShapeItemListOnTap = void Function( bool newValue );

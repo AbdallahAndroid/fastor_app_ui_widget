@@ -1,5 +1,5 @@
-import 'package:fastor_app_ui_widget/core/resource/ColorProject.dart';
-import 'package:fastor_app_ui_widget/core/utils/figma/Figma.dart';
+import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
 import 'package:flutter/material.dart';
 
 abstract class AppTextStyles {
