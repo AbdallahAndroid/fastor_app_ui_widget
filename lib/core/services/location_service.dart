@@ -46,15 +46,15 @@ class LocalLocationService {
   }
 
   /// Reverse geoCodes latitude and longitude to get address
-  Future<String?> getAddressFromCoordinates(double latitude, double longitude) async {
-    List<Placemark> placeMarks = await placemarkFromCoordinates(latitude, longitude);
-    if (placeMarks.isEmpty) {
-      // throw LocationException('No address found for the provided coordinates.'.tr());
-      // return 'Unknown location'.tr();
-      return null;
-    }
-    return placeMarks.first.street ?? null;
-  }
+  // Future<String?> getAddressFromCoordinates(double latitude, double longitude) async {
+  //   List<Placemark> placeMarks = await placemarkFromCoordinates(latitude, longitude);
+  //   if (placeMarks.isEmpty) {
+  //     // throw LocationException('No address found for the provided coordinates.'.tr());
+  //     // return 'Unknown location'.tr();
+  //     return null;
+  //   }
+  //   return placeMarks.first.street ?? null;
+  // }
 
   /// Calls Google Directions API to build a car (driving) route between two points,
   /// returns the decoded list of [LatLng] points to draw as a polyline on the map.
