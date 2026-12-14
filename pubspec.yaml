@@ -62,6 +62,8 @@ dependencies:
   intl: # ^0.18.1
   syncfusion_flutter_datepicker: 29.1.41 # 22.2.12
 
+  share_plus: 13.3.0
+
 #  carousel_slider: 4.2.1
   carousel_slider: 5.0.0
 
