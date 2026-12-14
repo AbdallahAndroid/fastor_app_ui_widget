@@ -1,3 +1,5 @@
+import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 import 'package:fastor_app_ui_widget/core/utils/values/tools_validation.dart';
 import 'package:flutter/material.dart';
 
@@ -199,5 +201,33 @@ class ValidatorApp {
     };
   }
 
+  ///------------------------------------------------------ email
 
+
+  /**
+      200B Zero Width Space: مسافة عرضها صفر
+      200C Zero Width Non-Joiner: بيمنع الحروف إنها تتوصل ببعض
+      200D Zero Width Joiner: بيوصل الحروف (بيستخدم في الإيموجي)
+      200E Left-to-Right Mark (LRM)
+      200F Right-to-Left Mark (RLM) ⬅️ ده اللي كان في اللوج بتاعك
+   */
+  static String cleanInvisibleChars(String? input) =>
+      (input ?? '').replaceAll(RegExp(r'[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]'), '').trim();
+
+
+  static String? validateEmailAdvanced(String? value, {String? message}) {
+    // iOS QuickType / AutoFill adds a trailing space, and an Arabic keyboard
+    // adds invisible direction marks.
+    final email = cleanInvisibleChars(value);
+    if (email.isEmpty) {
+      return message ?? 'requiredField'.tr();
+    } else if (!RegExp(
+      r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+$",
+    ).hasMatch(email)) {
+      Log.i("validateEmail - emailNotValid email: $email");
+      return message ?? 'emailNotValid'.tr();
+    }
+    Log.i("validateEmail - email: $email - good (return null)");
+    return null;
+  }
 }
