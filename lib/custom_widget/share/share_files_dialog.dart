@@ -1,6 +1,10 @@
 
 import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
+import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
+import 'package:fastor_app_ui_widget/core/theme/app_text_styles.dart';
+import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
 import 'package:fastor_app_ui_widget/core/utils/file_download/file_intent_helper.dart';
+import 'package:fastor_app_ui_widget/custom_widget/button/button_app.dart';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
@@ -67,8 +71,8 @@ class _ShareFilesDialogState extends State<ShareFilesDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding: EdgeInsets.symmetric(horizontal: AppSpacing.space8.w),
-      backgroundColor: AppColors.cardColor,
+      insetPadding: EdgeInsets.symmetric(horizontal: 8.w),
+      backgroundColor: AppColors.backgroundCard,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -76,27 +80,23 @@ class _ShareFilesDialogState extends State<ShareFilesDialog> {
         children: [
           Text(
             'assets_docs.share_files'.tr(),
-            style: AppTextStyles.mdSemiBold16(color: AppColors.textColor),
+            style: AppTextStyles.font20Black500 ,
             textAlign: TextAlign.center,
           ),
-          4.verticalSpace,
+          SizedBox( height: 4.h,),
           Text(
-            'assets_docs.files_count'.tr(
-              namedArgs: {'count': '${widget.urls.length}'},
-            ),
-            style: AppTextStyles.smRegular14(
-              color: AppColors.textPlaceholderColor,
-            ),
+            'assets_docs.files_count'.tr() + "count : ${widget.urls.length}",
+            style: AppTextStyles.font16Black500 ,
             textAlign: TextAlign.center,
           ),
-          16.verticalSpace,
+          SizedBox( height: 16.h,),
           ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: 0.45.sh),
+            constraints: BoxConstraints(maxHeight: 400.h ),
             child: ListView.separated(
               shrinkWrap: true,
               itemCount: widget.urls.length,
               separatorBuilder: (_, _) =>
-                  Divider(height: 1, color: AppColors.borderColor),
+                  Divider(height: 1, color: AppColors.boarderLineCardItem),
               itemBuilder: (_, index) => Builder(
                 builder: (rowContext) => _FileRow(
                   name: ShareFilesDialog.fileNameFromUrl(widget.urls[index]),
@@ -106,18 +106,13 @@ class _ShareFilesDialogState extends State<ShareFilesDialog> {
               ),
             ),
           ),
-          24.verticalSpace,
-          AppButtons.primary(
-            title: 'cancel',
-            backgroundColor: AppColors.redSwatch.shade100,
-            titleStyle: AppTextStyles.smSemiBold14(
-              color: AppColors.textDangerColor,
-            ),
-            onPressed: () => context.pop(),
-            radius: 8.r,
+          SizedBox( height: 24.h ,),
+          ButtonApp(
+              'cancel', () => Navigator.of(context).pop( )
+
           ),
         ],
-      ).paddingAll(AppSpacing.space6.r),
+      ),
     );
   }
 }
@@ -150,17 +145,17 @@ class _FileRow extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 10.h),
         child: Row(
           children: [
-            Icon(_icon, color: AppColors.primarySwatch, size: 22.r),
-            10.horizontalSpace,
+            Icon(_icon, color: AppColors.primary, size: 22.r),
+            SizedBox( width: 10.w  ,),
             Expanded(
               child: Text(
                 name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.smRegular14(color: AppColors.textColor),
+                style: AppTextStyles.font12BlackMedium,
               ),
             ),
-            8.horizontalSpace,
+            SizedBox( width: 8.w ,),
             SizedBox.square(
               dimension: 24.r,
               child: isLoading
@@ -169,8 +164,8 @@ class _FileRow extends StatelessWidget {
                       Icons.share_outlined,
                       size: 20.r,
                       color: onShare == null
-                          ? AppColors.textPlaceholderColor
-                          : AppColors.primarySwatch,
+                          ? AppColors.textColor
+                          : AppColors.primary,
                     ),
             ),
           ],
