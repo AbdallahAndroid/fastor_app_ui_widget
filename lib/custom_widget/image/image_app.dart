@@ -1,4 +1,5 @@
 //
+import 'package:fastor_app_ui_widget/core/network/config/network_config.dart';
 import 'package:fastor_app_ui_widget/core/utils/device/device_change_size/listener_change_device_size.dart';
 import 'package:flutter/material.dart';
 
@@ -9,6 +10,7 @@ import 'package:fastor_app_ui_widget/core/utils/boarder/border_radius_tools.dart
 import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 
 import 'package:fastor_app_ui_widget/custom_widget/empty_view/empty_view.dart';
+
 
 class ImageApp extends StatelessWidget  {
 
@@ -61,6 +63,15 @@ class ImageApp extends StatelessWidget  {
 
   VoidCallback? onPressed;
 
+  /// same as "onPressed", used when "onPressed" is null (same name as CustomNetworkImage)
+  final void Function()? onTap;
+
+  /// shown while the url image is loading (same as Image.loadingBuilder)
+  final Widget Function(BuildContext, Widget, ImageChunkEvent?)? loadingBuilder;
+
+  /// shown when the url image fails to load: (context, url, error)
+  final Widget Function(BuildContext, String, dynamic)? errorWidget;
+
   ImageApp( {
     required this.context,
     required double  this.width,
@@ -81,7 +92,10 @@ class ImageApp extends StatelessWidget  {
     double? this.opacity,
     Alignment? this.gravityLayoutAlignment,
     bool? this.responsiveAuto,
-    BoxFit? this.boxFitBackground
+    BoxFit? this.boxFitBackground,
+    this.onTap,
+    this.loadingBuilder,
+    this.errorWidget,
   });
 
 
@@ -238,6 +252,17 @@ class ImageApp extends StatelessWidget  {
     //init type
     _setImageProviderModeBackground();
 
+    //url with loading / error builder
+    if( _isUseImageBuilder(urlBackground) ) {
+      var contBuilder = Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration( borderRadius: boarderRadius ),
+        child: _getImageWithBuilder(urlBackground!, getBoxFitBackground()),
+      );
+      return clickOnThisArea(contBuilder);
+    }
+
     //return view
     var cont =   Container(
       alignment: gravityLayoutAlignment,
@@ -282,6 +307,23 @@ class ImageApp extends StatelessWidget  {
     _setImageProviderModeAspectRatio();
 
     //Log.k(tag,  "getViewMode_aspectRatio() - boarderRadius: " + boarderRadius.toString() );
+
+    //url with loading / error builder
+    if( _isUseImageBuilder(urlAspectRation) ) {
+      var contBuilder = Container(
+        alignment: gravityLayoutAlignment,
+        padding: padding,
+        width: width,
+        height: height,
+        decoration: BoxDecoration( color: colorBackground, borderRadius: boarderRadius ),
+        child: _getImageWithBuilder(urlAspectRation!, BoxFit.contain),
+      );
+      var sizeBoxBuilder = SizedBox(child:  contBuilder,
+          width:  width + padding!.left + padding!.right,
+          height:   height +  padding!.top + padding!.bottom
+      );
+      return clickOnThisArea(sizeBoxBuilder);
+    }
 
     //return view
     var cont =   Container(
@@ -335,14 +377,41 @@ class ImageApp extends StatelessWidget  {
   //------------------------------------------------------------ ImageProvider getter
 
   ImageProvider _getImageProviderUrlAspectRatio() {
-    return  CachedNetworkImageProvider(urlAspectRation!);
+    return CachedNetworkImageProvider(
+      urlAspectRation!,
+      headers: NetworkConfig.getHeaders(),
+    );
   }
 
 
   ImageProvider _getImageProviderUrlBackground( ){
-    return CachedNetworkImageProvider(urlBackground!);
+    return CachedNetworkImageProvider(
+      urlBackground!,
+      headers: NetworkConfig.getHeaders(),
+    );
   }
 
+
+  //------------------------------------------------------------ image with loading / error builder
+
+  /// true when the url is used (not the asset) and "loadingBuilder" or "errorWidget" is set
+  bool _isUseImageBuilder(String? url) {
+    if( isValid(url) == false ) return false;
+    return loadingBuilder != null || errorWidget != null;
+  }
+
+  Widget _getImageWithBuilder(String url, BoxFit fit) {
+    return Image(
+      image: imageProviderChoosed,
+      width: width,
+      height: height,
+      fit: fit,
+      loadingBuilder: loadingBuilder,
+      errorBuilder: errorWidget == null
+          ? null
+          : (context, error, stackTrace) => errorWidget!(context, url, error),
+    );
+  }
 
   //------------------------------------------------------------ choose url, choose asset
 
@@ -426,14 +495,15 @@ class ImageApp extends StatelessWidget  {
   Widget clickOnThisArea( Widget cont ) {
 
 
-    if( onPressed == null ) {
+    var onClick = onPressed ?? onTap;
+    if( onClick == null ) {
       return setSurroundWidget(cont);
     }
 
     var clickView =  GestureDetector(child:  cont,
       onTap: (){
         // Log.i( "clickOnThisArea() - onPressed: " + onPressed.toString() );
-        if( onPressed !=null ) onPressed!();
+        onClick();
       },
     );
 
