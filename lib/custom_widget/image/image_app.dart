@@ -1,4 +1,6 @@
 //
+import 'dart:io';
+
 import 'package:fastor_app_ui_widget/core/network/config/network_config.dart';
 import 'package:fastor_app_ui_widget/core/utils/device/device_change_size/listener_change_device_size.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +32,14 @@ class ImageApp extends StatelessWidget  {
   AssetImage? assetBackground ;
   String? urlAspectRation;
   String? urlBackground;
+
+  /// one source for the image, its type is detected automatically:
+  ///   - network url ("http..." / "https...")
+  ///   - file in device storage ("/..." or "file://...")
+  ///   - asset ("assets/...")
+  /// shown in mode "background" (uses "boxFitBackground"),
+  /// ignored when "urlBackground" or "assetBackground" is set
+  String? path;
 
   double? radiusAll = 0 ;
   double? radiusTopLeft;
@@ -81,6 +91,7 @@ class ImageApp extends StatelessWidget  {
     AssetImage? this.assetBackground,
     String? this.urlAspectRation, //src
     String? this.urlBackground,
+    String? this.path,
     double? this.radiusAll ,
     double? this.radiusTopLeft ,
     double? this.radiusTopRight ,
@@ -207,6 +218,9 @@ class ImageApp extends StatelessWidget  {
   //-------------------------------------------------------------   init values
 
   void initValues() {
+    //path: network url, storage file or asset
+    _applyPath();
+
     //check what found
     chooseUrl();
     chooseAssetName();
@@ -377,18 +391,52 @@ class ImageApp extends StatelessWidget  {
   //------------------------------------------------------------ ImageProvider getter
 
   ImageProvider _getImageProviderUrlAspectRatio() {
-    return CachedNetworkImageProvider(
-      urlAspectRation!,
-      headers: NetworkConfig.getHeaders(),
-    );
+    return _getImageProviderUrl(urlAspectRation!);
   }
 
 
   ImageProvider _getImageProviderUrlBackground( ){
+    return _getImageProviderUrl(urlBackground!);
+  }
+
+  /// file in device storage -> FileImage, otherwise network -> CachedNetworkImageProvider
+  ImageProvider _getImageProviderUrl(String url) {
+    if( isFilePath(url) ) {
+      return FileImage( File( cleanFilePath(url) ) );
+    }
     return CachedNetworkImageProvider(
-      urlBackground!,
+      url,
       headers: NetworkConfig.getHeaders(),
     );
+  }
+
+  //------------------------------------------------------------ path (network, storage file, asset)
+
+  static bool isNetworkPath(String path) {
+    var trimmed = path.trim();
+    return trimmed.startsWith('http://') || trimmed.startsWith('https://');
+  }
+
+  static bool isFilePath(String path) {
+    var trimmed = path.trim();
+    return trimmed.startsWith('/') || trimmed.startsWith('file://');
+  }
+
+  static String cleanFilePath(String path) {
+    var trimmed = path.trim();
+    return trimmed.startsWith('file://') ? trimmed.substring(7) : trimmed;
+  }
+
+  /// set "urlBackground" (network or storage file) or "assetBackground" from "path"
+  void _applyPath() {
+    if( isValid(path) == false ) return;
+    if( isValid(urlBackground) || assetBackground != null ) return;
+
+    if( isNetworkPath(path!) || isFilePath(path!) ) {
+      urlBackground = path!.trim();
+    } else {
+      assetBackground = AssetImage( path!.trim() );
+    }
   }
 
 
