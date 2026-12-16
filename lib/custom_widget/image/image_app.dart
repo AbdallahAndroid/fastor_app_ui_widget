@@ -194,8 +194,8 @@ class ImageApp extends StatelessWidget  {
   //------------------------------------------------------------- fix change size device
 
   void _autoResponsive(){
-    //check not need
-    if( responsiveAuto == false ){
+    //check not need ("null" means not set -> off, same as the default "false")
+    if( responsiveAuto != true ){
       return;
     }
 
