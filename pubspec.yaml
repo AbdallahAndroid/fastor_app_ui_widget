@@ -31,17 +31,13 @@ dependencies:
   #-------------------------------------------------- abdallah copy/past
 
 
-  # update 2025-01 >> flutter 3.22.0
-  firebase_core: 3.8.0
-  firebase_auth: 5.3.3
-  firebase_analytics: 11.3.5
-  firebase_messaging: 15.1.5
-  firebase_database: 11.1.6
-
-  # local notification
-  #compileOptions: added isCoreLibraryDesugaringEnabled = true.
-  #New dependencies block: added coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5").
-  flutter_local_notifications: 18.0.1
+  #firebase : flutter 3.47.3 ( sep 2026 )
+  firebase_core: 4.15.0
+  firebase_auth: 6.7.0
+  firebase_analytics: 12.6.0
+  firebase_messaging: 16.7.0
+  firebase_database: 12.6.0
+  flutter_local_notifications: 22.3.1
 
   hexcolor:
   universal_io:
@@ -50,10 +46,7 @@ dependencies:
   flutter_spinkit: #^5.1.0
   need_resume:
   country_code_picker: 3.3.0
-  #timezone_to_country: 2.2.1 or more higher not working with flutter 3.22.0
-#  timezone_to_country: 2.2.0
-#  timezone_to_country: 3.0.0
-  timezone_to_country: 3.1.0
+  timezone_to_country: 3.2.0
   country_dial_code:
   http:
   dio: 5.7.0
