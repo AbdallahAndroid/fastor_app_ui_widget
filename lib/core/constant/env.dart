@@ -7,6 +7,7 @@ class env {
   static String countryCodeDefault = "+966";
 
   static var isTest = isTestEnvironment;
+  static var isLive = ! isTestEnvironment;
   static var databaseOfflineVersion = 1;
 
   static var googleApiKeyPlaces = "";
