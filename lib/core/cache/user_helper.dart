@@ -74,6 +74,8 @@ class UserHelper {
 
   //------------------------------------------------ is login
 
+  static bool isGuestNoWait() => ! isLogin();
+
   static bool isLogin(){
     String loginToken = SaveApp.getString( CacheKeys.loginToken) ?? "";
     bool isLogin = ToolsValidation.isValid( loginToken );

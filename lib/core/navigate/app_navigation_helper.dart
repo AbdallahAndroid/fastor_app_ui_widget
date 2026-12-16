@@ -7,7 +7,7 @@ import 'package:fastor_app_ui_widget/custom_widget/picker/listener/typedef_dialo
 import 'package:fastor_app_ui_widget/custom_widget/picker/search_bottom_picker_dialog/search_bottom_picker_dialog.dart';
 import 'package:flutter/material.dart';
 
-class RouterPage{
+class AppNavigationHelper{
 
 
   ///----------------------------------------------------------------- picker dialog
@@ -73,5 +73,11 @@ class RouterPage{
 
   }
 
+  static void notificationFromFcm(BuildContext context) {
 
+  }
+
+  static void notificationMainPage(BuildContext buildContext) {
+
+  }
 }

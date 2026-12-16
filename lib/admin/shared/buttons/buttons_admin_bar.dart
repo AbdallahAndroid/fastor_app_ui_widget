@@ -1,5 +1,5 @@
 import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
-import 'package:fastor_app_ui_widget/core/navigate/router_admin.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_admin.dart';
 import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_dimension.dart';
 import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
@@ -65,7 +65,7 @@ class ButtonsAdminBar extends StatelessWidget {
 
 
   void dialogConfirmDelete(BuildContext context ) {
-    RouterAdmin.dialogConfirmDelete(
+    AppNavigationAdmin.dialogConfirmDelete(
         context: context ,
         onPressedConfirm: () => onPressedConfirmDelete()
     );

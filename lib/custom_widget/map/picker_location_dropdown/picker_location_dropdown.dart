@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:fastor_app_ui_widget/core/navigate/navigation_tools.dart';
-import 'package:fastor_app_ui_widget/core/navigate/router_page.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_helper.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_decoration.dart';
 import 'package:fastor_app_ui_widget/core/utils/boarder/boarder_helper.dart';
 import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
@@ -61,7 +61,7 @@ class PickerLocationDropdown extends StatelessWidget {
    return GestureDetector(
      child: dropdownUIShape(context),
      onTap: (){
-       RouterPage.mapPickerScreen(
+       AppNavigationHelper.mapPickerScreen(
          context: context,
          lat: dataSelectedPreviousLat,
          lng: dataSelectedPreviousLng,

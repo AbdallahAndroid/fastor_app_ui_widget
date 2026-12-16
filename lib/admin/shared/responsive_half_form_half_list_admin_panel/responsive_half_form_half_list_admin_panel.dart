@@ -1,7 +1,7 @@
 import 'package:fastor_app_ui_widget/admin/shared/responsive_half_form_half_list_admin_panel/cubit/page_selection_cubit.dart';
 import 'package:fastor_app_ui_widget/admin/shared/responsive_half_form_half_list_admin_panel/cubit/page_selection_state.dart';
 import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
-import 'package:fastor_app_ui_widget/core/navigate/router_admin.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_admin.dart';
 import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
 import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
 import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';

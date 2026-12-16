@@ -1,4 +1,4 @@
-import 'package:fastor_app_ui_widget/core/navigate/router_page.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_helper.dart';
 
 import 'package:fastor_app_ui_widget/custom_widget/picker/data/data_picker_entity.dart';
 import 'package:fastor_app_ui_widget/custom_widget/picker/data/data_picker_mapper.dart';
@@ -26,7 +26,7 @@ extension DropdownShapeDialogController on DropdownFloatingLabelWithEntityAllPic
       return;
     }
 
-    RouterPage.dialogBottomSheepPickerGeneric(
+    AppNavigationHelper.dialogBottomSheepPickerGeneric(
         context: context,
         titleDialog:  title,
         dataEntities:  dataEntities as List<DataPickerEntity>,

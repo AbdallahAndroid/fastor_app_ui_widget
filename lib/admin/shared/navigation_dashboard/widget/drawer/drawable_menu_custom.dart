@@ -1,7 +1,7 @@
 import 'package:fastor_app_ui_widget/core/cache/user_helper.dart';
 import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
-import 'package:fastor_app_ui_widget/core/navigate/router_admin.dart';
-import 'package:fastor_app_ui_widget/core/navigate/router_page.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_admin.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_helper.dart';
 import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
 import 'package:fastor_app_ui_widget/core/resource/font_project.dart';
 import 'package:fastor_app_ui_widget/core/resource/app_decoration.dart';

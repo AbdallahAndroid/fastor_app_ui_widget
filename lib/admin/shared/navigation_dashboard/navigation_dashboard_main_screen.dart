@@ -1,5 +1,5 @@
 import 'package:fastor_app_ui_widget/admin/shared/responsive_half_form_half_list_admin_panel/cubit/page_selection_cubit.dart';
-import 'package:fastor_app_ui_widget/core/navigate/router_admin.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_admin.dart';
 import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/cubit/navigation_dashboard_cubit.dart';
 import 'package:fastor_app_ui_widget/admin/shared/navigation_dashboard/cubit/navigation_dashboard_state.dart';
@@ -49,7 +49,7 @@ class NavigationDashboardMainState extends State<NavigationDashboardMainScreen>{
       listener: (ctx, state ){
         if( state is UpdateSelectedPageState ) {
           cubit.initState();
-          RouterAdmin.navigationToMenuEntity( ctx , state.entity);
+          AppNavigationAdmin.navigationToMenuEntity( ctx , state.entity);
         }
       },
         builder: (ctx, state ){

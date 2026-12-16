@@ -1,14 +1,13 @@
+import 'package:fastor_app_ui_widget/core/cache/save_app.dart';
+import 'package:fastor_app_ui_widget/core/cache/user_helper.dart';
+import 'package:fastor_app_ui_widget/core/fcm/core/base64_payload_converter.dart';
+import 'package:fastor_app_ui_widget/core/fcm/core/fcm_state.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_helper.dart';
+import 'package:fastor_app_ui_widget/core/network/parse/api_parser_app.dart';
+import 'package:fastor_app_ui_widget/core/utils/globa/global_app.dart';
+import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qeei/core/app_injections/app_injections.dart';
-import 'package:qeei/core/app_routes/app_navigation.dart';
-import 'package:qeei/core/fcm/core/base64_payload_converter.dart';
-import 'package:qeei/core/fcm/core/fcm_state.dart';
-import 'package:qeei/core/storage/save_app.dart';
-import 'package:qeei/core/storage/user_cacher_helper.dart';
-import 'package:qeei/core/utils/global_app.dart';
-import 'package:qeei/core/utils/json_utils.dart';
-import 'package:qeei/core/utils/log.dart';
 
 
 /// Holds a single FCM deep-link action that needs to be executed after a
@@ -74,7 +73,7 @@ class FcmNavigator {
     SaveApp.init();
 
     if (json == null) {
-      FcmState.instance.contextFcm!.pushNotificationsScreen();
+      // FcmState.instance.contextFcm!.pushNotificationsScreen();
       return;
     }
 
@@ -82,7 +81,7 @@ class FcmNavigator {
     final int requestId = makeInt(json["target"]);
 
     if (UserHelper.isGuestNoWait()) {
-      FcmState.instance.contextFcm!.pushNotificationsScreen();
+      AppNavigationHelper.notificationFromFcm(FcmState.instance.contextFcm!);
       return;
     }
 
@@ -168,10 +167,10 @@ class FcmNavigator {
           Log.i(
               "fcm - FcmNavigator._openByType() - type: $type /requestId: $target");
           // My Requests tab -> request details -> chat tab.
-          FcmState.instance.contextFcm!.openMyRequestsFromNotification(target);
+          AppNavigationHelper.notificationFromFcm( FcmState.instance.contextFcm! );
           return ;
         default:
-          FcmState.instance.contextFcm!.pushNotificationsScreen();
+          AppNavigationHelper.notificationMainPage( FcmState.instance.contextFcm! );
           return;
     }
   }

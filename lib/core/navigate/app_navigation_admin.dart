@@ -8,7 +8,7 @@ import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 import 'package:fastor_app_ui_widget/custom_widget/dialog/dialog_message_screen_transparent_helper.dart';
 import 'package:flutter/material.dart';
 
-class RouterAdmin {
+class AppNavigationAdmin {
 
 
   static void homeDashboard(BuildContext context) {

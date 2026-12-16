@@ -1,4 +1,4 @@
-import 'package:fastor_app_ui_widget/core/navigate/router_admin.dart';
+import 'package:fastor_app_ui_widget/core/navigate/app_navigation_admin.dart';
 import 'package:fastor_app_ui_widget/core/utils/device/device_tools.dart';
 import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 import 'package:bloc/bloc.dart';
@@ -94,7 +94,7 @@ class PageSelectionDashboardHalfHalfShapeCubit extends Cubit<PageSelectionState>
     if (DeviceTools.isLandscapeNotSemiBox(context)) {
       Log.i("ResponsiveHalfFormHalfListAdminPanel - onPopInvoked() - case isLandscape ");
       // Navigator.pop(context);
-      RouterAdmin.homeDashboard(context);
+      AppNavigationAdmin.homeDashboard(context);
       return;
     }
 
@@ -102,7 +102,7 @@ class PageSelectionDashboardHalfHalfShapeCubit extends Cubit<PageSelectionState>
     if (  isFirstPageViewed(context) ) {
       Log.i("ResponsiveHalfFormHalfListAdminPanel - onPopInvoked() - case isFirstPageViewed ");
       // Navigator.pop(context);
-      RouterAdmin.homeDashboard(context);
+      AppNavigationAdmin.homeDashboard(context);
       return;
     }
 
