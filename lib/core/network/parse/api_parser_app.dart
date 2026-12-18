@@ -10,6 +10,21 @@ String? makeStringNullable(dynamic v ) => ApiParserApp.parseStringDynamic( v )??
 int? makeIntNullable(dynamic v ) => ApiParserApp.parseIntNullable( v );
 double? makeDoubleNullable(dynamic v ) => ApiParserApp.parseDoubleNullable( v );
 
+T? makeObject<T>(
+    dynamic value,
+    T Function(Map<String, dynamic>) fromJson,
+    ) => value is Map<String, dynamic> ? fromJson(value) : null;
+
+List<T> makeList<T>(
+    dynamic value,
+    T Function(Map<String, dynamic>) fromJson,
+    ) => value is List
+    ? value.whereType<Map<String, dynamic>>().map(fromJson).toList()
+    : <T>[];
+
+List<String> makeStringList(dynamic value) =>
+    value is List ? value.map(makeString).toList() : const [];
+
 
 
 /// api parse status, or boolean, or double as string format
@@ -50,18 +65,18 @@ class ApiParserApp {
   }
 
 
-      ///  - example success:
-      ///   {
-      ///  "status": "success",
-      /// "code": 1,
-      ///
-      ///  - example faild:
-      ///  {
-      ///  "status": "error",
-      ///  "code": 0,
-      ///   "message": "Unauthorized"
-      ///  }
-      ///
+  ///  - example success:
+  ///   {
+  ///  "status": "success",
+  /// "code": 1,
+  ///
+  ///  - example faild:
+  ///  {
+  ///  "status": "error",
+  ///  "code": 0,
+  ///   "message": "Unauthorized"
+  ///  }
+  ///
   static bool isSuccess(int? n) {
     if (n == null) return false;
     if (n == 0) return false;
@@ -109,7 +124,7 @@ class ApiParserApp {
 
   //------------------------------------------------------------------ boolean change
 
-   ///used to change status from "favorite" to "unfavorite" and vise versa
+  ///used to change status from "favorite" to "unfavorite" and vise versa
   static int verseBooleanZeroToOneAndViseVersa(int? i) {
     if (i == null) return 0;
     if (i == 0) return 1; // change status
@@ -145,8 +160,8 @@ class ApiParserApp {
   ///3- example totalBar record is 0 zero, while pagiantor is 10
   /// current scaffold is 1
   /// "to" is 0
-   ///  >> result true "there is no next pages"
-   ///
+  ///  >> result true "there is no next pages"
+  ///
   static bool isPaginateLaravelEnd(int? currentPage, int? last_page) {
     if (currentPage == null) return false;
     if (last_page == null) return false;
