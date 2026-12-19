@@ -35,5 +35,6 @@ class FontProject {
 
   static String get textField => w500;
 
-
+  static  String primary = w400;
+  static  List<String> fallback = [w400];
 }

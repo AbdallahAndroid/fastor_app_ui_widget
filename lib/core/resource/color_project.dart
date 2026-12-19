@@ -270,4 +270,8 @@ class AppColors {
 
   /// file
   static var fileCardBackground = Color(0xFFF2F2F2);
+
+  static var success = AppColors.primary;
+
+  static var inkSecondary = AppColors.secondary;
 }

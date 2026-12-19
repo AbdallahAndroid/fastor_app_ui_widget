@@ -1,9 +1,78 @@
 import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
+import 'package:fastor_app_ui_widget/core/resource/font_project.dart';
 import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
 import 'package:flutter/material.dart';
 
 abstract class AppTextStyles {
 
+
+  ///==========================================================================
+  ///                   design system font size
+  /// ==========================================================================
+
+
+  //================================================================ design system
+  // Only 5 sizes in the app (no 15, 11, 18 or 24). Western digits, tabular figures.
+  // Change color with .copyWith(color: ...), e.g. AppTextStyles.titleMedium.copyWith(color: AppColors.brandBlue)
+
+  static const List<FontFeature> _tabular = [FontFeature.tabularFigures()];
+
+  static TextStyle _ds(double size, double lineHeight, FontWeight weight) => TextStyle(
+    fontFamily: FontProject.primary,
+    fontFamilyFallback: FontProject.fallback,
+    fontFeatures: _tabular,
+    fontSize: size.sp,
+    height: lineHeight / size,
+    fontWeight: weight,
+    color: AppColors.textColor,
+  );
+
+  /// 28/36 · 700 · Headline Medium: big number and totals
+  static TextStyle headlineMedium = _ds(24, 36, FontWeight.w700);
+
+  /// 22/28 · 700 · Title Large: header and sheet title
+  static TextStyle titleLarge = _ds(18, 28, FontWeight.w700);
+
+  /// 16/24 · 600 · Title Medium: section title, product name, primary button text
+  static TextStyle titleMedium = _ds(12, 24, FontWeight.w600);
+
+  /// 14/20 · 400 · Body Medium: body text, secondary button (names use w600)
+  static TextStyle bodyMedium = _ds(10, 20, FontWeight.w400);
+
+  /// 14/20 · 600 · Body Medium for names
+  static TextStyle bodyMediumSemiBold = _ds(10, 20, FontWeight.w600);
+
+  /// 12/16 · 500 · Body Small / Label Medium: secondary text, details, badges, tab bar labels
+  static TextStyle bodySmall = _ds(9, 16, FontWeight.w500);
+
+  /// 12/16 · 500 in inkSecondary: muted details
+  static TextStyle bodySmallSecondary =
+  _ds(9, 16, FontWeight.w500).copyWith(color: AppColors.inkSecondary);
+
+  /// 16/24 · 600 white: primary button label
+  static TextStyle buttonPrimary =
+  _ds(12, 24, FontWeight.w600).copyWith(color: AppColors.textPrimary);
+
+  /// 14/20 · 600 blue: secondary button label
+  static TextStyle buttonSecondary =
+  _ds(10, 20, FontWeight.w600).copyWith(color: AppColors.textSecondary);
+
+  ///==========================================================================
+  ///                   Input fields
+  /// ==========================================================================
+
+  //----------------------------------------------------------------  textfield
+
+  static TextStyle textFieldLabel = _ds(12, 24, FontWeight.w600);
+
+  static TextStyle textFieldHint =
+  _ds(10, 20, FontWeight.w400).copyWith(color: AppColors.inkSecondary);
+
+  ///==========================================================================
+  ///                   Shape : By Name
+  /// ==========================================================================
+
+  //----------------------------------------------------------------  default
 
   static TextStyle fontGrey = TextStyle(
     fontSize: 18.sp,
