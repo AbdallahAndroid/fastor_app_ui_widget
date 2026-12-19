@@ -1,4 +1,5 @@
 import 'package:fastor_app_ui_widget/core/lang/lang_app.dart';
+import 'package:fastor_app_ui_widget/core/resource/app_dimension.dart';
 import 'package:fastor_app_ui_widget/core/resource/color_project.dart';
 import 'package:fastor_app_ui_widget/core/theme/app_text_styles.dart';
 import 'package:fastor_app_ui_widget/core/utils/figma/figma.dart';
@@ -55,7 +56,7 @@ class _RuleRow extends StatelessWidget {
       children: [
         Icon(
           isMet ? Icons.check_circle_outline : Icons.highlight_off,
-          size: 20.r,
+          size: AppDimension.textFieldIconWidth,
           color: color,
         ),
         SizedBox(width: 8.w),

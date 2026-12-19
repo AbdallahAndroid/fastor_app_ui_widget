@@ -14,7 +14,7 @@ class AppDimension  {
 
   /// textField
   static var textFieldHeight = 56.sp  ;
-  static var textFieldIconWidth = 24.sp    ;
+  static var textFieldIconWidth = 12.sp    ;
   static var textFieldRadiusBoarder = 12.r ;
   static var textFieldBoarderWidth = 0.5;
   static var textfieldTextFontSize =  16.sp  ;
