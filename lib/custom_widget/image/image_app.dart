@@ -12,6 +12,7 @@ import 'package:fastor_app_ui_widget/core/utils/boarder/border_radius_tools.dart
 import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
 
 import 'package:fastor_app_ui_widget/custom_widget/empty_view/empty_view.dart';
+import 'package:fastor_app_ui_widget/custom_widget/image/image_app_loading_shimmer.dart';
 
 
 class ImageApp extends StatelessWidget  {
@@ -182,8 +183,10 @@ class ImageApp extends StatelessWidget  {
       Align( child: getViewModeAspectRatio(), alignment: Alignment.center  ),
 
       //image
-      getViewModeBackground()
+      getViewModeBackground(),
 
+      //shimmer above everything while the network image is loading
+      getViewLoadingShimmer(),
 
     ],);
 
@@ -300,6 +303,33 @@ class ImageApp extends StatelessWidget  {
     return clickOnThisArea(cont);
   }
 
+
+  /// shimmer while the network image (url) is loading.
+  /// not used for storage file / asset, and not when the caller set its own
+  /// "loadingBuilder" (it decides what is shown while loading)
+  Widget getViewLoadingShimmer() {
+    if( loadingBuilder != null ) {
+      return EmptyView.zero();
+    }
+
+    //same url that is painted: the background one on top, otherwise the aspect ratio one
+    String? url;
+    if( isModeBackground && isValid(urlBackground) ) {
+      url = urlBackground;
+    } else if( isValid(urlAspectRation) ) {
+      url = urlAspectRation;
+    }
+    if( url == null || isNetworkPath(url) == false ) {
+      return EmptyView.zero();
+    }
+
+    return ImageAppLoadingShimmer(
+      imageProvider: _getImageProviderUrl(url),
+      width: width,
+      height: height,
+      borderRadius: boarderRadius,
+    );
+  }
 
   BoxFit getBoxFitBackground(){
 
