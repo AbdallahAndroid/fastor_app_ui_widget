@@ -1,10 +1,12 @@
 import 'package:fastor_app_ui_widget/core/utils/globa/global_app.dart';
 import 'package:fastor_app_ui_widget/core/utils/log/log.dart';
+import 'package:fastor_app_ui_widget/custom_widget/animate_navigation/enum/app_page_animation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 
 import 'go_router_string_utils.dart';
+
 
 class GoRouterNavigator {
   ///------------------------------------------------------------ single pages helper
@@ -55,16 +57,16 @@ class GoRouterNavigator {
 
   static void pushReplacementNamed(BuildContext? context, String keyPage,
       {Object? arguments}) {
-   try{
-     Log.i(
-         "GoRouterNavigator - pushReplacementNamed() - keyPage: $keyPage #arguments: $arguments");
-     context ??= GlobalApp.getNavigatorContext();
-     if (context == null) throw Exception("context is null");
-     context.pushReplacement(keyPage, extra: arguments);
-   }catch(e ){
-     Log.i(
-         "GoRouterNavigator - pushReplacementNamed() - error: $e ");
-   }
+    try{
+      Log.i(
+          "GoRouterNavigator - pushReplacementNamed() - keyPage: $keyPage #arguments: $arguments");
+      context ??= GlobalApp.getNavigatorContext();
+      if (context == null) throw Exception("context is null");
+      context.pushReplacement(keyPage, extra: arguments);
+    }catch(e ){
+      Log.i(
+          "GoRouterNavigator - pushReplacementNamed() - error: $e ");
+    }
   }
 
   static void pushNamedAndRemoveUntil(BuildContext? context, String keyPage,
@@ -81,6 +83,119 @@ class GoRouterNavigator {
     }
   }
 
+  static const String _animQueryKey = 'anim';
+
+  static Map<String, String> _animQuery(AppPageAnimationTypeEnum animation) => {
+    _animQueryKey: animation.name,
+  };
+
+  static BuildContext _contextOrThrow(BuildContext? context) {
+    context ??= GlobalApp.getNavigatorContext();
+    if (context == null) throw Exception("context is null");
+    return context;
+  }
+
+  static Future<T?> pushNamedWithAnim<T extends Object?>(
+      BuildContext? context,
+      String name, {
+        Object? extra,
+        AppPageAnimationTypeEnum animation = AppPageAnimationTypeEnum.fadeThrough,
+      }) {
+    Log.i(
+        "GoRouterNavigator - pushNamedWithAnim() - name: $name #extra: $extra");
+    return _contextOrThrow(context).pushNamed<T>(
+      name,
+      extra: extra,
+      queryParameters: _animQuery(animation),
+    );
+  }
+
+  static void pushReplacementNamedWithAnim(
+      BuildContext? context,
+      String name, {
+        Object? extra,
+        AppPageAnimationTypeEnum animation = AppPageAnimationTypeEnum.fadeThrough,
+      }) {
+    Log.i(
+        "GoRouterNavigator - pushReplacementNamedWithAnim() - name: $name #extra: $extra");
+    _contextOrThrow(context).pushReplacementNamed(
+      name,
+      extra: extra,
+      queryParameters: _animQuery(animation),
+    );
+  }
+
+  static void goNamedWithAnim(
+      BuildContext? context,
+      String name, {
+        Object? extra,
+        AppPageAnimationTypeEnum animation = AppPageAnimationTypeEnum.fadeThrough,
+      }) {
+    Log.i("GoRouterNavigator - goNamedWithAnim() - name: $name #extra: $extra");
+    _contextOrThrow(context).goNamed(
+      name,
+      extra: extra,
+      queryParameters: _animQuery(animation),
+    );
+  }
+
+  /// Use in a route's `pageBuilder`: animates only when the route was opened
+  /// through one of the `*WithAnim` methods above (with the
+  /// [AppPageAnimationTypeEnum] passed there), otherwise it is go_router's default
+  /// page.
+  static Page<void> pageWithAnim(
+      GoRouterState state,
+      Widget child, {
+        required Decoration backdrop,
+      }) {
+    final name = state.name ?? state.path;
+    final arguments = <String, String>{
+      ...state.pathParameters,
+      ...state.uri.queryParameters,
+    };
+    final animation = AppPageAnimationTypeEnum.fromName(
+      state.uri.queryParameters[_animQueryKey],
+    );
+    if (animation == null) {
+      return MaterialPage<void>(
+        key: state.pageKey,
+        name: name,
+        arguments: arguments,
+        restorationId: state.pageKey.value,
+        child: child,
+      );
+    }
+    return animation.buildPage(
+      key: state.pageKey,
+      name: name,
+      arguments: arguments,
+      restorationId: state.pageKey.value,
+      backdrop: backdrop,
+      child: child,
+    );
+  }
+
+  ///----------------------------------------------------------- back
+
+  static void  handleBack(BuildContext context, String nameWhenFailed) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(nameWhenFailed);
+    }
+  }
+
+  static void handleBackWithAnim(
+      BuildContext context,
+      String nameWhenFailed, {
+        AppPageAnimationTypeEnum animation = AppPageAnimationTypeEnum.fadeThrough,
+      }) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      goNamedWithAnim(context, nameWhenFailed, animation: animation);
+    }
+  }
   ///------------------------------------------------------------ stack shell pages helper
 
   static goBranchInShell(
