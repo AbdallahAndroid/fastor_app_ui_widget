@@ -1,4 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:fastor_app_ui_widget/core/constant/env.dart';
+import 'package:fastor_app_ui_widget/core/network/logger/dio_logger_enum.dart';
+import 'package:fastor_app_ui_widget/core/network/logger/temp_test_log.dart';
 import 'package:fastor_app_ui_widget/core/network/validate_response.dart';
 import 'package:fastor_app_ui_widget/core/network/cache_json/cacher_json.dart';
 import 'package:fastor_app_ui_widget/core/network/config/network_config.dart';
@@ -67,12 +71,23 @@ class ApiUtil {
     await NetworkConfig.getHeaders();
 
 
-    /// add pretty
-    _dioWithPretty.interceptors.add(PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-    ));
+    /// add logger
+    /// removed first, "_init()" runs again on every "resetConfig()"
+    _dioWithPretty.interceptors
+        .removeWhere((i) => i is PrettyDioLogger || i is TempTestLog);
+    // It prints tokens and passwords, so a release build must not have it.
+    if (kDebugMode) {
+      switch (env.dioLoggerEnum) {
+        case DioLoggerEnum.pretty:
+          _dioWithPretty.interceptors.add(PrettyDioLogger(
+            requestHeader: true,
+            requestBody: true,
+            responseBody: true,
+          ));
+        case DioLoggerEnum.simple:
+          TempTestLog.attach(_dioWithPretty);
+      }
+    }
 
     /// valid
     _dioWithPretty.options.validateStatus = (status) {

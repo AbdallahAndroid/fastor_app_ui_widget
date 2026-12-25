@@ -1,0 +1,1 @@
+enum DioLoggerEnum { pretty, simple }
